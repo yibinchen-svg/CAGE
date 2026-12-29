@@ -1,0 +1,57 @@
+# Default configuration for the BEV trajectory-prediction experiments.
+#
+# The data roots below are placeholders: point them at your own nuScenes dump
+# and at the preprocessed trees produced by the annotation stage. Everything the
+# pipeline writes inside the repository (runs, outputs) is relative to the
+# project root.
+
+dataset:
+  name: nuscenes
+  version: v1.0-trainval
+  root: /path/to/nuscenes/v1.0-trainval
+
+annotation:
+  camera: CAM_FRONT
+  group_size: 9    # frames per sample group
+  interval: 1      # frame stride inside a group
+  overlap: 4       # frames shared by consecutive groups
+
+bev:
+  extents: [-25.0, 1.0, 25.0, 50.0]   # [x_min, y_min, x_max, y_max] in metres
+  resolution: 0.25                    # metres per pixel
+
+paths:
+  # annotation stage, one file per sample data token
+  dynamic_seg_root: /path/to/preprocessed/rough/dynamic_seg
+  static_seg_root: /path/to/preprocessed/rough/static_seg
+  centerline_root: /path/to/preprocessed/rough/centerline
+  depth_root: /path/to/preprocessed/rough/depth
+  real_depth_root: /path/to/preprocessed/rough/real_depth
+  cam_points_root: /path/to/preprocessed/rough/cam_points
+  ego_state_path: /path/to/preprocessed/rough/ego_state_dict.npy
+  target_dict_path: /path/to/preprocessed/rough/target_dict.npy
+
+  # patched dataset (one .npz per sample group)
+  boston_dataset_root: /path/to/preprocessed/dataset/boston
+  singapore_dataset_root: /path/to/preprocessed/dataset/singapore
+  pv_root: /path/to/preprocessed/pv_root
+  modified_pv_root: /path/to/preprocessed/modified_pv_root
+
+  # visualisations
+  visual_seg_root: /path/to/visual/seg
+  visual_depth_root: /path/to/visual/depth
+  visual_cam_points_root: /path/to/visual/cam_points
+  visual_seg_comparison_root: /path/to/visual/seg_comparison
+  visual_pv_depth_comparison_root: /path/to/visual/pv_depth_comparison
+  visual_modified_pv_root: /path/to/visual/modified_pv
+
+  # VLM stage
+  groups_path: /path/to/preprocessed/groups.pkl
+  result_groups_path: /path/to/preprocessed/result_groups.pkl
+
+  # repository outputs
+  runs_root: runs
+  evaluation_root: outputs/evaluation
+
+training:
+  seed: 42

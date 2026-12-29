@@ -1,0 +1,25 @@
+# Training and evaluation environment: Python 3.8.4 with PyTorch 1.13.1 built
+# against CUDA 11.7 (install the cu117 wheel from the PyTorch index).
+torch==1.13.1
+numpy
+opencv-python
+Pillow
+yacs
+shapely
+pyquaternion
+nuscenes-devkit
+matplotlib
+pandas
+scikit-learn
+tqdm
+
+# VLM semantic interpretation. Runs in its own Python 3.10 environment and
+# does not take part in training.
+google-generativeai
+
+# Agent erasing (stage 2). mmcv/mmdet must match the torch and CUDA build;
+# the inpainting dependencies are listed in third_party/propainter/requirements.txt.
+transformers
+mmcv
+mmdet
+pycocotools
